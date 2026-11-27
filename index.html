@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UChic - Bespoke Online Tailoring</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * { font-family: 'Montserrat', sans-serif; letter-spacing: 0.2px; }
+        body { background: blanchedalmond; color: #2b2b2b; padding-top: 74px; }
+        .serif-font { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 1px; }
+        .section-padding { padding: 65px 0; }
+        .text-babypink { color: #f4acb7 !important; }
+        .bg-babypink { background-color: #f4acb7 !important; }
+
+        /* Navbar */
+        .navbar-nav a {
+            font-size: 13px; text-transform: uppercase; font-weight: 600;
+            letter-spacing: 1.5px; color: #333 !important; cursor: pointer; transition: color 0.3s ease;
+        }
+        .navbar-nav a:hover, .navbar-nav a.active { color: #f4acb7 !important; }
+        .navbar-light .navbar-brand {
+            color: #111; font-size: 26px; text-transform: uppercase; font-weight: 700;
+            letter-spacing: 3px; font-family: 'Cormorant Garamond', serif; cursor: pointer;
+        }
+        .cart-nav-btn {
+            position: relative; display: inline-flex; align-items: center;
+            color: #333; text-decoration: none; margin-left: 12px; cursor: pointer; background: none; border: none;
+        }
+        .cart-badge {
+            background-color: #f4acb7; color: #fff; font-size: 10px; font-weight: 700;
+            border-radius: 50%; padding: 2px 6px; margin-left: 4px;
+        }
+
+        /* View Switching */
+        .page-view { display: none; animation: fadeInPage 0.3s ease; }
+        .page-view.active-view { display: block; }
+        @keyframes fadeInPage { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Carousel */
+        .carousel-item { height: 65vh; min-height: 320px; }
+        .carousel-item img { height: 100%; object-fit: cover; filter: brightness(0.9); }
+        .carousel-inner::before {
+            content: ""; position: absolute; width: 100%; height: 100%;
+            top: 0; left: 0; background: rgba(20, 15, 20, 0.4); z-index: 1;
+        }
+        .carousel-caption { bottom: 25%; z-index: 2; }
+        .carousel-caption h5 {
+            font-size: 44px; text-transform: uppercase; letter-spacing: 3px;
+            font-weight: 700; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,0.3); font-family: cursive;
+        }
+        .carousel-caption p {
+            width: 70%; margin: auto; font-size: 16px; line-height: 1.6;
+            font-weight: 300; text-shadow: 0 2px 8px rgba(0,0,0,0.4); font-family: cursive;
+        }
+
+        /* Cards & Frames */
+        .chic-img-frame {
+            overflow: hidden; border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+        .shop-card {
+            background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(244, 172, 183, 0.25);
+            border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease; height: 100%; display: flex; flex-direction: column;
+        }
+        .shop-card:hover { transform: translateY(-5px); }
+        .card-img-wrap { height: 250px; overflow: hidden; position: relative; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .vibe-badge {
+            position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.92);
+            color: #2b2b2b; font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 20px;
+        }
+        .price-badge {
+            position: absolute; bottom: 14px; right: 14px; background: #2b2b2b;
+            color: #fff; font-size: 13px; font-weight: 700; padding: 6px 15px; border-radius: 20px;
+        }
+        .tag-badge {
+            background: rgba(244, 172, 183, 0.2); color: #d8697a; padding: 5px 14px;
+            border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .spec-box {
+            font-size: 13px; color: #555; border-top: 1px solid rgba(244, 172, 183, 0.25);
+            padding-top: 12px; margin-top: auto;
+        }
+        .btn-babypink {
+            background-color: #f4acb7; color: #ffffff; border: none; font-weight: 600;
+            border-radius: 30px; padding: 11px 24px; text-transform: uppercase; font-size: 11px;
+            letter-spacing: 1.5px; transition: all 0.3s ease; box-shadow: 0 6px 18px rgba(244, 172, 183, 0.35);
+            touch-action: manipulation;
+        }
+        .btn-babypink:hover { background-color: #e895a2; color: #ffffff; }
+        .card-custom {
+            background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(244, 172, 183, 0.3);
+            border-radius: 20px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+        }
+        .cart-item-img {
+            width: 70px; height: 70px; object-fit: cover; border-radius: 14px;
+            border: 1px solid rgba(244, 172, 183, 0.4);
+        }
+        .waiting-time-banner {
+            background: #fff4f6; border: 1px dashed #f4acb7; border-radius: 16px; padding: 16px;
+        }
+
+        /* Floating Custom Order Summary Box */
+        .order-popup-box {
+            position: fixed; bottom: 16px; right: 16px; width: 350px; max-width: calc(100vw - 32px);
+            background: #ffffff; border: 2px solid #f4acb7; border-radius: 20px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22); z-index: 1055; display: none; overflow: hidden;
+        }
+        .order-popup-header {
+            background: #f4acb7; color: #fff; padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .order-popup-body { padding: 14px 16px; max-height: 210px; overflow-y: auto; }
+        .order-popup-footer { background: #fff8f9; padding: 12px 16px; border-top: 1px solid rgba(244, 172, 183, 0.3); }
+
+        @media (max-width: 767px) {
+            .navbar-nav { text-align: center; padding: 12px 0; }
+            .carousel-item { height: 48vh; min-height: 260px; }
+            .carousel-caption { bottom: 18%; }
+            .carousel-caption h5 { font-size: 24px; letter-spacing: 2px; }
+            .carousel-caption p { width: 95%; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unified Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" onclick="switchPage('home-view')"><span class="text-babypink">U</span>Chic</a>
+            <div class="d-flex align-items-center order-lg-2">
+                <button type="button" class="cart-nav-btn me-2" onclick="switchPage('cart-view')" title="View Custom Order Cart">
+                    <i class="bi bi-bag-heart-fill fs-5"></i>
+                    <span class="cart-badge" id="nav-cart-count">0</span>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse order-lg-1" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link active" id="nav-home-view" onclick="switchPage('home-view')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-fabric-view" onclick="switchPage('fabric-view')">Fabrics</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-design-view" onclick="switchPage('design-view')">Design</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-accessories-view" onclick="switchPage('accessories-view')">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shared Hero Carousel -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="img/bg1 (2).jfif" class="d-block w-100" alt="Tailoring Showcase 1">
+                <div class="carousel-caption">
+                    <h5>Figure out</h5>
+                    <p>how special you are</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/bg2.jfif" class="d-block w-100" alt="Tailoring Showcase 2">
+                <div class="carousel-caption">
+                    <h5>Outfit Loud</h5>
+                    <p>Confidence Louder</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/bg3.jfif" class="d-block w-100" alt="Tailoring Showcase 3">
+                <div class="carousel-caption">
+                    <h5>Elegance is an attitude</h5>
+                    <p>Expressing your individuality through bespoke custom fashion.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <div id="home-view" class="page-view active-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="row align-items-center g-5 mb-5">
+                    <div class="col-lg-6">
+                        <div class="chic-img-frame"><img src="img/pic.jfif" alt="Online Tailoring Atelier" class="img-fluid w-100"></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <span class="tag-badge mb-3 d-inline-block">Welcome to UChic</span>
+                        <h2 class="serif-font display-5 mb-4">The Special You</h2>
+                        <p class="lead text-dark fw-normal fs-5">
+                            Forming a convenient online tailoring platform that enables customers to customize bespoke clothing by choosing fabric, design, and delivery timelines within a single digital workflow.
+                        </p>
+                        <p class="text-secondary fw-light">
+                            Our core mission is to support ladies to dress themselves up in every way they want without struggling to find the right fit.
+                        </p>
+                        <div class="mt-4 d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-babypink" onclick="switchPage('fabric-view')">1. Choose Fabrics</button>
+                            <button type="button" class="btn btn-outline-dark rounded-pill px-4 py-2 text-uppercase small fw-semibold" onclick="switchPage('design-view')">2. Choose Design</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center g-5 mb-5">
+                    <div class="col-lg-6 order-lg-1 order-2">
+                        <span class="tag-badge mb-3 d-inline-block">Custom Craftsmanship</span>
+                        <h2 class="serif-font display-5 mb-4">Bespoke Design Experience</h2>
+                        <p class="lead text-dark fw-normal fs-5">Choose high-quality fabrics, explore unique modern silhouettes, and personalize every single stitch.</p>
+                        <div class="mt-4"><button type="button" class="btn btn-babypink" onclick="switchPage('design-view')">Explore Designs</button></div>
+                    </div>
+                    <div class="col-lg-6 order-lg-2 order-1">
+                        <div class="chic-img-frame"><img src="img/pic2.jfif" alt="Bespoke Design" class="img-fluid w-100"></div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="chic-img-frame"><img src="img/pic3.jfif" alt="Premium Fabrics" class="img-fluid w-100"></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <span class="tag-badge mb-3 d-inline-block">Finishing Touches</span>
+                        <h2 class="serif-font display-5 mb-4">Luxurious Fabrics & Trims</h2>
+                        <p class="lead text-dark fw-normal fs-5">Select from silk satins, organza, French lace, and dainty satin bows—or upload your own inspiration photo.</p>
+                        <div class="mt-4 d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-babypink" onclick="switchPage('accessories-view')">Explore Accessories</button>
+                            <button type="button" class="btn btn-outline-dark rounded-pill px-4 py-2 text-uppercase small fw-semibold" onclick="switchPage('cart-view')">View Order Bag</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="tag-badge mb-2 d-inline-block">Atelier Connect</span>
+                    <h2 class="serif-font display-5 fw-bold">Contact Information</h2>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="card-custom p-4">
+                            <h4 class="serif-font fw-bold fs-3 mb-4">UChic Atelier</h4>
+                            <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-babypink me-2"></i>No.80, Hnin Si street, Tulip township, Yangon</p>
+                            <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-babypink me-2"></i>support@uchic-tailoring.com</p>
+                            <p class="small text-muted mb-2"><i class="bi bi-telephone-fill text-babypink me-2"></i>+1 (800) 555-UCHIC / +1 (555) 019-2831</p>
+                            <p class="small text-muted mb-0"><i class="bi bi-clock-fill text-babypink me-2"></i>Monday – Saturday: 9:00 AM – 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 2. FABRICS VIEW ==================== -->
+    <div id="fabric-view" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="tag-badge mb-2 d-inline-block">Step 1: Choose Your Texture</span>
+                    <h2 class="serif-font display-5">Explore Textile Types</h2>
+                    <p class="text-muted fw-light">Select your desired fabric with transparent outfit material pricing.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/Mulberry.jpg" alt="Mulberry Silk Satin">
+                                <span class="vibe-badge">Luminous & Fluid</span>
+                                <span class="price-badge">$48.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Evening & Formal</span><span class="fw-bold">$48.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Mulberry Silk Satin</h4>
+                                <p class="text-secondary small fw-light mb-3">Liquid-like drape and soft glossy sheen. Smooth against the skin.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +2 Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Mulberry Silk Satin', 48, 'Fabric', 'img/Mulberry.jpg', 2)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/sheer.jpg" alt="Sheer Silk Organza">
+                                <span class="vibe-badge">Crisp & Ethereal</span>
+                                <span class="price-badge">$42.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Statement & Bridal</span><span class="fw-bold">$42.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Sheer Silk Organza</h4>
+                                <p class="text-secondary small fw-light mb-3">Lightweight translucent plain-weave fabric that holds romantic volume.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +2 Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Sheer Silk Organza', 42, 'Fabric', 'img/sheer.jpg', 2)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/french.jpg" alt="Breathable French Linen">
+                                <span class="vibe-badge">Airy & Natural</span>
+                                <span class="price-badge">$34.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Resort & Everyday</span><span class="fw-bold">$34.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Breathable French Linen</h4>
+                                <p class="text-secondary small fw-light mb-3">Natural flax fibers with subtle organic texture. Naturally cooling.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Breathable French Linen', 34, 'Fabric', 'img/french.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/velvet.jpg" alt="Plush Silk Velvet">
+                                <span class="vibe-badge">Rich & Regal</span>
+                                <span class="price-badge">$55.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Luxury & Gala</span><span class="fw-bold">$55.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Plush Silk Velvet</h4>
+                                <p class="text-secondary small fw-light mb-3">Dense, ultra-soft pile with deep color richness and sculptural warmth.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +3 Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Plush Silk Velvet', 55, 'Fabric', 'img/velvet.jpg', 3)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/Chiffon.jpg" alt="Georgette Chiffon">
+                                <span class="vibe-badge">Floaty & Graceful</span>
+                                <span class="price-badge">$30.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Romantic & Flowing</span><span class="fw-bold">$30.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Georgette Chiffon</h4>
+                                <p class="text-secondary small fw-light mb-3">Semi-sheer with a delicate matte crepe finish and bouncy drape.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Georgette Chiffon', 30, 'Fabric', 'img/Chiffon.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/poplin.jpg" alt="Combed Cotton Poplin">
+                                <span class="vibe-badge">Crisp & Tailored</span>
+                                <span class="price-badge">$26.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Chic & Structured</span><span class="fw-bold">$26.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Combed Cotton Poplin</h4>
+                                <p class="text-secondary small fw-light mb-3">Tightly woven, smooth, breathable cotton with a clean tailored hold.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Combed Cotton Poplin', 26, 'Fabric', 'img/poplin.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Custom Fabric -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-8">
+                        <div class="shop-card p-4">
+                            <div class="row align-items-center g-4">
+                                <div class="col-md-5 text-center">
+                                    <div class="border border-2 rounded-4 d-flex flex-column align-items-center justify-content-center bg-light overflow-hidden" style="height: 210px; border-style: dashed !important; border-color: #f4acb7 !important;" id="fabricPreviewBox">
+                                        <i class="bi bi-cloud-arrow-up text-babypink" style="font-size: 38px;"></i>
+                                        <span class="small text-muted mt-2 px-2">Upload your fabric photo</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <span class="tag-badge mb-2 d-inline-block">Bring Your Own Style</span>
+                                    <h3 class="serif-font fs-2 mb-2">Upload Custom Fabric</h3>
+                                    <div class="mb-2"><input type="file" class="form-control form-control-sm rounded-pill" accept="image/*" onchange="previewUpload(this, 'fabricPreviewBox', 'Fabric')"></div>
+                                    <div class="mb-3"><input type="text" class="form-control form-control-sm rounded-pill" id="customFabricName" placeholder="Fabric name or color note"></div>
+                                    <div class="d-flex justify-content-between mb-3 small"><span class="text-muted fw-semibold">Custom Sourcing Est.:</span><span class="fw-bold">$45.00</span></div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="addUploadedItem('Fabric', 'customFabricName', 45, 3)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 3. DESIGN VIEW ==================== -->
+    <div id="design-view" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="tag-badge mb-2 d-inline-block">Step 2: Pick Your Silhouette</span>
+                    <h2 class="serif-font display-5">Signature Tailored Cuts</h2>
+                    <p class="text-muted fw-light">Prices include master pattern drafting, custom sizing, and full stitching.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/slipdress2.jpg" alt="Bias-Cut Cowl Slip Dress">
+                                <span class="vibe-badge">Sleek & Feminine</span>
+                                <span class="price-badge">$65.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Evening Dress</span><span class="fw-bold">$65.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Bias-Cut Cowl Slip Dress</h4>
+                                <p class="text-secondary small fw-light mb-3">Draped cowl neckline, adjustable spaghetti straps, and fluid hem.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-1">
+                                    <option value="Midi Length - Low Back">Midi Length - Low Back</option>
+                                    <option value="Maxi Length - Side Slit">Maxi Length - Side Slit</option>
+                                    <option value="Mini Length - Straight Back">Mini Length - Straight Back</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 5 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Bias-Cut Cowl Slip Dress', 65, 'img/slipdress2.jpg', 5, 'opt-design-1')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/bonedcorset.jpg" alt="Boned Sweetheart Corset Dress">
+                                <span class="vibe-badge">Romantic & Sculpted</span>
+                                <span class="price-badge">$85.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Corset Couture</span><span class="fw-bold">$85.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Boned Sweetheart Corset Dress</h4>
+                                <p class="text-secondary small fw-light mb-3">Structured internal boning with romantic sweetheart bust and A-line skirt.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-2">
+                                    <option value="Strapless Sweetheart">Strapless Sweetheart</option>
+                                    <option value="Off-Shoulder Draped Sleeves">Off-Shoulder Draped Sleeves</option>
+                                    <option value="Detached Puff Sleeves">Detached Puff Sleeves</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 7 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Boned Sweetheart Corset Dress', 85, 'img/bonedcorset.jpg', 7, 'opt-design-2')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/squareneck.png" alt="Square-Neck Puff Sleeve Mini">
+                                <span class="vibe-badge">Cute & Playful</span>
+                                <span class="price-badge">$58.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Day-to-Night Mini</span><span class="fw-bold">$58.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Square-Neck Puff Sleeve Mini</h4>
+                                <p class="text-secondary small fw-light mb-3">Flattering square neckline, voluminous puff sleeves, and flared skirt.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-3">
+                                    <option value="Short Puff Sleeves">Short Puff Sleeves</option>
+                                    <option value="Long Bishop Sleeves">Long Bishop Sleeves</option>
+                                    <option value="Tie-Back Corset Detail">Tie-Back Corset Detail</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 5 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Square-Neck Puff Sleeve Mini', 58, 'img/squareneck.png', 5, 'opt-design-3')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/vestandflare.jpg" alt="Tailored Vest & Flare Trouser Set">
+                                <span class="vibe-badge">Chic & Polished</span>
+                                <span class="price-badge">$78.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Two-Piece Co-ord</span><span class="fw-bold">$78.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Tailored Vest & Flare Trouser Set</h4>
+                                <p class="text-secondary small fw-light mb-3">Sharp V-neck waistcoat paired with high-waisted tailored trousers.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-4">
+                                    <option value="Full-Length Flare Trousers">Full-Length Flare Trousers</option>
+                                    <option value="Pleated Midi Skirt Bottom">Pleated Midi Skirt Bottom</option>
+                                    <option value="Cropped Tailored Shorts">Cropped Tailored Shorts</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 6 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Tailored Vest & Flare Trouser Set', 78, 'img/vestandflare.jpg', 6, 'opt-design-4')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/tieredmaxi.jpg" alt="Tiered Ruffle Halter Maxi Dress">
+                                <span class="vibe-badge">Dreamy & Flowy</span>
+                                <span class="price-badge">$80.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Resort & Occasion</span><span class="fw-bold">$80.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Tiered Ruffle Halter Maxi Dress</h4>
+                                <p class="text-secondary small fw-light mb-3">Flowing multi-tiered skirt panels with a self-tie halter neckline.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-5">
+                                    <option value="Halter Tie Neckline">Halter Tie Neckline</option>
+                                    <option value="Ruffle Shoulder Straps">Ruffle Shoulder Straps</option>
+                                    <option value="High-Low Asymmetric Hem">High-Low Asymmetric Hem</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 6 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Tiered Ruffle Halter Maxi Dress', 80, 'img/tieredmaxi.jpg', 6, 'opt-design-5')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/croppedblazer.jpg" alt="Cropped Blazer & Pleated Skirt Set">
+                                <span class="vibe-badge">Modern Couture</span>
+                                <span class="price-badge">$88.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Tailored Suiting</span><span class="fw-bold">$88.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Cropped Blazer & Pleated Skirt Set</h4>
+                                <p class="text-secondary small fw-light mb-3">Crisp notched-lapel cropped jacket with matching box-pleated skirt.</p>
+                                <select class="form-select form-select-sm rounded-pill mb-3" id="opt-design-6">
+                                    <option value="Classic Box-Pleat Mini">Classic Box-Pleat Mini</option>
+                                    <option value="Wrap Skort Bottom">Wrap Skort Bottom</option>
+                                    <option value="High-Waist Pencil Skirt">High-Waist Pencil Skirt</option>
+                                </select>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Tailoring Time:</strong> 7 Business Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectDesignItem('Cropped Blazer & Pleated Skirt Set', 88, 'img/croppedblazer.jpg', 7, 'opt-design-6')">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Custom Design -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-8">
+                        <div class="shop-card p-4">
+                            <div class="row align-items-center g-4">
+                                <div class="col-md-5 text-center">
+                                    <div class="border border-2 rounded-4 d-flex flex-column align-items-center justify-content-center bg-light overflow-hidden" style="height: 210px; border-style: dashed !important; border-color: #f4acb7 !important;" id="designPreviewBox">
+                                        <i class="bi bi-cloud-arrow-up text-babypink" style="font-size: 38px;"></i>
+                                        <span class="small text-muted mt-2 px-2">Upload your dress sketch or photo</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <span class="tag-badge mb-2 d-inline-block">Bespoke Reference</span>
+                                    <h3 class="serif-font fs-2 mb-2">Upload Your Own Outfit Design</h3>
+                                    <div class="mb-2"><input type="file" class="form-control form-control-sm rounded-pill" accept="image/*" onchange="previewUpload(this, 'designPreviewBox', 'Design')"></div>
+                                    <div class="mb-2"><input type="text" class="form-control form-control-sm rounded-pill" id="customDesignName" placeholder="Design name (e.g., Off-Shoulder Midi)"></div>
+                                    <div class="mb-3">
+                                        <select class="form-select form-select-sm rounded-pill" id="customDesignComplexity">
+                                            <option value="70">Standard Silhouette ($70.00 • 6 Days)</option>
+                                            <option value="90">Corset / Multi-Layered Gown ($90.00 • 8 Days)</option>
+                                            <option value="82">Two-Piece Tailored Set ($82.00 • 7 Days)</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="addUploadedDesign()">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 4. ACCESSORIES VIEW ==================== -->
+    <div id="accessories-view" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="tag-badge mb-2 d-inline-block">Step 3: Customize Your Stitch</span>
+                    <h2 class="serif-font display-5">Curated Outfit Embellishments</h2>
+                    <p class="text-muted fw-light">Select cute, clean, and elegant finishing details to be sewn onto your custom piece.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/pearlbut.jpg" alt="Faux-Pearl Shank Buttons">
+                                <span class="vibe-badge">Elegant & Timeless</span>
+                                <span class="price-badge">$8.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Buttons</span><span class="fw-bold">$8.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Faux-Pearl Shank Buttons</h4>
+                                <p class="text-secondary small fw-light mb-3">Smooth creamy dome buttons with a soft iridescent glow.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Faux-Pearl Shank Buttons', 8, 'Accessory', 'img/pearlbut.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/ribbon bows.jpg" alt="Dainty Satin Ribbon Bows">
+                                <span class="vibe-badge">Cute & Coquette</span>
+                                <span class="price-badge">$6.50</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Sew-On Bows</span><span class="fw-bold">$6.50</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Dainty Satin Ribbon Bows</h4>
+                                <p class="text-secondary small fw-light mb-3">Petite hand-tied double-face satin bows stitched securely onto your garment.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Dainty Satin Ribbon Bows', 6.5, 'Accessory', 'img/ribbon bows.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/piping.jpg" alt="Micro-Crystal & Shimmer Piping">
+                                <span class="vibe-badge">Sparkly & Chic</span>
+                                <span class="price-badge">$14.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Glitter & Shine</span><span class="fw-bold">$14.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Micro-Crystal & Shimmer Piping</h4>
+                                <p class="text-secondary small fw-light mb-3">Fine, lightweight rows of clear glass rhinestones and mini sequins.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +2 Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Micro-Crystal & Shimmer Piping', 14, 'Accessory', 'img/piping.jpg', 2)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/lace.jpg" alt="Scalloped Chantilly & Eyelet Lace">
+                                <span class="vibe-badge">Adorable & Soft</span>
+                                <span class="price-badge">$12.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Lace Borders</span><span class="fw-bold">$12.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Scalloped Chantilly & Eyelet Lace</h4>
+                                <p class="text-secondary small fw-light mb-3">Whisper-soft floral lace and crisp cotton eyelet borders sewn delicately along edges.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Scalloped Chantilly & Eyelet Lace', 12, 'Accessory', 'img/lace.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/fabric.jpg" alt="Self-Fabric Covered Buttons">
+                                <span class="vibe-badge">Clean & Seamless</span>
+                                <span class="price-badge">$10.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Custom Buttons</span><span class="fw-bold">$10.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">Self-Fabric Covered Buttons</h4>
+                                <p class="text-secondary small fw-light mb-3">Neat rounded buttons hand-wrapped in the exact same textile as your dress.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +1 Day</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Self-Fabric Covered Buttons', 10, 'Accessory', 'img/fabric.jpg', 1)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="shop-card">
+                            <div class="card-img-wrap">
+                                <img src="img/organza.jpg" alt="3D Organza Petals & Seed Pearls">
+                                <span class="vibe-badge">Fairy & Dreamy</span>
+                                <span class="price-badge">$16.00</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between mb-2"><span class="tag-badge">Appliqués</span><span class="fw-bold">$16.00</span></div>
+                                <h4 class="serif-font fs-3 mb-2">3D Organza Petals & Seed Pearls</h4>
+                                <p class="text-secondary small fw-light mb-3">Delicate sheer blossoms stitched with tiny seed-pearl centers.</p>
+                                <div class="spec-box">
+                                    <div class="mb-3"><strong>Prep Time:</strong> +2 Days</div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('3D Organza Petals & Seed Pearls', 16, 'Accessory', 'img/organza.jpg', 2)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Custom Accessory -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-8">
+                        <div class="shop-card p-4">
+                            <div class="row align-items-center g-4">
+                                <div class="col-md-5 text-center">
+                                    <div class="border border-2 rounded-4 d-flex flex-column align-items-center justify-content-center bg-light overflow-hidden" style="height: 210px; border-style: dashed !important; border-color: #f4acb7 !important;" id="accessoryPreviewBox">
+                                        <i class="bi bi-cloud-arrow-up text-babypink" style="font-size: 38px;"></i>
+                                        <span class="small text-muted mt-2 px-2">Upload lace, button, or trim photo</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <span class="tag-badge mb-2 d-inline-block">Custom Embellishment</span>
+                                    <h3 class="serif-font fs-2 mb-2">Upload Custom Trim / Accessory</h3>
+                                    <div class="mb-2"><input type="file" class="form-control form-control-sm rounded-pill" accept="image/*" onchange="previewUpload(this, 'accessoryPreviewBox', 'Accessory')"></div>
+                                    <div class="mb-3"><input type="text" class="form-control form-control-sm rounded-pill" id="customAccessoryName" placeholder="Trim description (e.g., Velvet Ribbon Bow)"></div>
+                                    <div class="d-flex justify-content-between mb-3 small"><span class="text-muted fw-semibold">Custom Trim Est.:</span><span class="fw-bold">$15.00</span></div>
+                                    <button type="button" class="btn btn-babypink w-100" onclick="addUploadedItem('Accessory', 'customAccessoryName', 15, 2)">Select for Custom Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 5. SHOPPING CART VIEW ==================== -->
+    <div id="cart-view" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="tag-badge mb-2 d-inline-block">Bespoke Order Review</span>
+                    <h1 class="serif-font display-5">Your Custom Order Bag</h1>
+                    <p class="text-muted fw-light">Full order information, custom measurements, and estimated tailoring waiting time.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card-custom p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                                <h4 class="serif-font fs-3 mb-0">Selected Custom Components</h4>
+                                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="clearCart()">Clear All</button>
+                            </div>
+                            <div id="fullCartList"></div>
+                            <div class="mt-4 pt-3 border-top d-flex gap-2 flex-wrap">
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="switchPage('fabric-view')">+ Add Fabrics</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="switchPage('design-view')">+ Add Design</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="switchPage('accessories-view')">+ Add Accessories</button>
+                            </div>
+                        </div>
+
+                        <div class="card-custom p-4">
+                            <h4 class="serif-font fs-3 mb-3">Custom Fit & Delivery Details</h4>
+                            <form id="customOrderForm" onsubmit="submitCustomOrder(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Full Name *</label>
+                                        <input type="text" class="form-control rounded-pill" id="custName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Phone / WhatsApp *</label>
+                                        <input type="tel" class="form-control rounded-pill" id="custPhone" required>
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <label class="form-label small fw-semibold">Bust (in)</label>
+                                        <input type="number" step="0.5" class="form-control rounded-pill" placeholder="34">
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <label class="form-label small fw-semibold">Waist (in)</label>
+                                        <input type="number" step="0.5" class="form-control rounded-pill" placeholder="26">
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <label class="form-label small fw-semibold">Hips (in)</label>
+                                        <input type="number" step="0.5" class="form-control rounded-pill" placeholder="36">
+                                    </div>
+                                    <div class="col-md-3 col-6">
+                                        <label class="form-label small fw-semibold">Height (cm)</label>
+                                        <input type="number" class="form-control rounded-pill" placeholder="160">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Delivery Address *</label>
+                                        <input type="text" class="form-control rounded-pill" id="custAddress" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Tailoring & Placement Notes</label>
+                                        <textarea class="form-control" rows="3" style="border-radius: 16px;" placeholder="Where to place bows/buttons, dress length, or color preferences..."></textarea>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card-custom p-4">
+                            <h4 class="serif-font fs-3 mb-3">Order Summary</h4>
+                            <div class="waiting-time-banner mb-4">
+                                <div class="d-flex align-items-center mb-1">
+                                    <i class="bi bi-hourglass-split text-babypink fs-4 me-2"></i>
+                                    <span class="fw-bold small text-uppercase">Estimated Waiting Time</span>
+                                </div>
+                                <div class="fs-4 fw-bold text-dark" id="waitingTimeDisplay">0 Business Days</div>
+                                <p class="small text-muted mb-2" id="readyDateDisplay">Select items to calculate ready date.</p>
+                                <div class="form-check form-switch mt-2 pt-2 border-top">
+                                    <input class="form-check-input" type="checkbox" id="expressSwitch" onchange="renderCartPage()">
+                                    <label class="form-check-label small fw-semibold" for="expressSwitch">Express Priority (-3 Days, +$15.00)</label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2 small"><span class="text-muted">Fabrics:</span><span class="fw-semibold" id="subFabrics">$0.00</span></div>
+                            <div class="d-flex justify-content-between mb-2 small"><span class="text-muted">Designs:</span><span class="fw-semibold" id="subDesigns">$0.00</span></div>
+                            <div class="d-flex justify-content-between mb-2 small"><span class="text-muted">Accessories:</span><span class="fw-semibold" id="subAccessories">$0.00</span></div>
+                            <div class="d-flex justify-content-between mb-2 small" id="expressFeeRow" style="display:none !important;"><span class="text-muted">Express Fee:</span><span class="fw-semibold text-danger">+$15.00</span></div>
+                            <div class="d-flex justify-content-between mb-3 small border-bottom pb-3"><span class="text-muted">Courier Delivery:</span><span class="fw-semibold text-success">FREE</span></div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="fw-bold">Total Amount:</span>
+                                <span class="fs-3 fw-bold text-dark" id="grandTotal">$0.00</span>
+                            </div>
+                            <button type="submit" form="customOrderForm" class="btn btn-babypink w-100 py-3" id="placeOrderBtn">Confirm Custom Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Live Custom Order Box -->
+    <div class="order-popup-box" id="customOrderBox">
+        <div class="order-popup-header">
+            <span class="fw-bold small text-uppercase"><i class="bi bi-bag-check-fill me-2"></i>Custom Order Selection</span>
+            <button type="button" class="btn-close btn-close-white btn-sm" onclick="closeOrderBox()"></button>
+        </div>
+        <div class="order-popup-body" id="orderBoxItems"></div>
+        <div class="order-popup-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-muted fw-semibold">Total Amount:</span>
+                <span class="fs-5 fw-bold text-dark" id="orderBoxTotal">$0.00</span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill w-50 fw-semibold" onclick="closeOrderBox()">Continue</button>
+                <button type="button" class="btn btn-babypink btn-sm w-50" onclick="closeOrderBox(); switchPage('cart-view');">View Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0" style="border-radius: 22px;">
+                <div class="modal-header bg-babypink text-white border-0" style="border-radius: 22px 22px 0 0;">
+                    <h5 class="modal-title serif-font fs-3"><i class="bi bi-check-circle-fill me-2"></i>Order Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <p class="mb-2">Thank you, <strong id="confCustomerName"></strong>! Your custom outfit order is confirmed.</p>
+                    <div class="p-3 bg-light rounded-4 my-3">
+                        <div class="small text-muted">Order Reference</div>
+                        <div class="fw-bold fs-5 mb-2" id="confOrderId">#UCHIC-1024</div>
+                        <div class="small text-muted">Estimated Waiting Time</div>
+                        <div class="fw-bold text-babypink fs-5" id="confWaitTime"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 justify-content-center pb-4">
+                    <button type="button" class="btn btn-babypink" data-bs-dismiss="modal" onclick="switchPage('home-view')">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 text-center bg-dark text-light">
+        <div class="container">
+            <p class="mb-0 small tracking-wider">&copy; UChic - Bespoke Online Tailoring. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cartItems = [];
+        let uploadedImages = {
+            Fabric: 'img/pic3.jfif',
+            Design: 'img/slipdress2.jpg',
+            Accessory: 'img/ribbon bows.jpg'
+        };
+
+        function switchPage(viewId) {
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active-view'));
+            document.getElementById(viewId).classList.add('active-view');
+
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(link => link.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + viewId);
+            if (activeNav) activeNav.classList.add('active');
+
+            // Hide carousel on Cart page for cleaner checkout view
+            document.getElementById('mainCarousel').style.display = (viewId === 'cart-view') ? 'none' : 'block';
+
+            // Collapse mobile navbar if open
+            const navCollapse = document.getElementById('navbarSupportedContent');
+            if (navCollapse.classList.contains('show')) {
+                new bootstrap.Collapse(navCollapse).hide();
+            }
+
+            if (viewId === 'cart-view') renderCartPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavCount() {
+            const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('nav-cart-count').textContent = totalQty;
+        }
+
+        function selectCustomItem(name, price, category, img, waitDays) {
+            const existingIndex = cartItems.findIndex(item => item.name === name && item.category === category);
+            if (existingIndex > -1) {
+                cartItems[existingIndex].qty += 1;
+            } else {
+                cartItems.push({ name, price, category, img, waitDays, qty: 1 });
+            }
+            updateNavCount();
+            renderOrderBox();
+        }
+
+        function selectDesignItem(baseName, price, img, waitDays, selectId) {
+            const chosenOption = document.getElementById(selectId).value;
+            selectCustomItem(`${baseName} (${chosenOption})`, price, 'Design', img, waitDays);
+        }
+
+        function previewUpload(input, previewBoxId, category) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages[category] = e.target.result;
+                    document.getElementById(previewBoxId).innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;" alt="Preview">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addUploadedItem(category, nameInputId, price, waitDays) {
+            const customLabel = document.getElementById(nameInputId).value.trim() || `Custom Uploaded ${category}`;
+            selectCustomItem(`Uploaded: ${customLabel}`, price, category, uploadedImages[category], waitDays);
+        }
+
+        function addUploadedDesign() {
+            const customLabel = document.getElementById('customDesignName').value.trim() || 'Custom Uploaded Design';
+            const price = parseFloat(document.getElementById('customDesignComplexity').value);
+            const waitDays = price === 70 ? 6 : (price === 90 ? 8 : 7);
+            selectCustomItem(`Uploaded Design: ${customLabel}`, price, 'Design', uploadedImages['Design'], waitDays);
+        }
+
+        function renderOrderBox() {
+            const container = document.getElementById('orderBoxItems');
+            container.innerHTML = '';
+            let total = 0;
+
+            cartItems.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                container.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <div>
+                            <div class="fw-semibold small text-dark">${item.name} <span class="text-muted">x${item.qty}</span></div>
+                            <span class="badge bg-light text-secondary border" style="font-size:10px;">${item.category}</span>
+                        </div>
+                        <div class="fw-bold small text-dark">$${itemTotal.toFixed(2)}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('orderBoxTotal').textContent = '$' + total.toFixed(2);
+            document.getElementById('customOrderBox').style.display = 'block';
+        }
+
+        function closeOrderBox() {
+            document.getElementById('customOrderBox').style.display = 'none';
+        }
+
+        function changeQty(index, delta) {
+            cartItems[index].qty += delta;
+            if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+            updateNavCount();
+            renderCartPage();
+        }
+
+        function removeItem(index) {
+            cartItems.splice(index, 1);
+            updateNavCount();
+            renderCartPage();
+        }
+
+        function clearCart() {
+            cartItems = [];
+            updateNavCount();
+            renderCartPage();
+        }
+
+        function renderCartPage() {
+            const listEl = document.getElementById('fullCartList');
+            let subFabrics = 0, subDesigns = 0, subAccessories = 0, totalWaitDays = 0;
+
+            if (cartItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-bag-heart text-babypink" style="font-size: 48px;"></i>
+                        <h5 class="serif-font fs-3 mt-3">Your Custom Order Bag is Empty</h5>
+                        <p class="text-muted small mb-4">Choose fabrics, designs, or accessories to build your custom outfit.</p>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <button type="button" class="btn btn-babypink btn-sm" onclick="switchPage('fabric-view')">Choose Fabrics</button>
+                            <button type="button" class="btn btn-babypink btn-sm" onclick="switchPage('design-view')">Choose Design</button>
+                            <button type="button" class="btn btn-babypink btn-sm" onclick="switchPage('accessories-view')">Choose Accessories</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('placeOrderBtn').disabled = true;
+            } else {
+                document.getElementById('placeOrderBtn').disabled = false;
+                listEl.innerHTML = '';
+
+                cartItems.forEach((item, idx) => {
+                    const lineTotal = item.price * item.qty;
+                    if (item.category === 'Fabric') subFabrics += lineTotal;
+                    if (item.category === 'Design') subDesigns += lineTotal;
+                    if (item.category === 'Accessory') subAccessories += lineTotal;
+                    totalWaitDays += (item.waitDays || 1);
+
+                    listEl.innerHTML += `
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3 gap-3 flex-wrap">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                                <div>
+                                    <span class="tag-badge mb-1 d-inline-block">${item.category}</span>
+                                    <h6 class="fw-bold mb-1">${item.name}</h6>
+                                    <div class="small text-muted">$${item.price.toFixed(2)} &bull; +${item.waitDays} day(s)</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 ms-auto">
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-secondary rounded-start-pill" onclick="changeQty(${idx}, -1)">-</button>
+                                    <span class="btn btn-light disabled fw-bold text-dark">${item.qty}</span>
+                                    <button type="button" class="btn btn-outline-secondary rounded-end-pill" onclick="changeQty(${idx}, 1)">+</button>
+                                </div>
+                                <div class="fw-bold text-dark" style="min-width: 65px; text-align: right;">$${lineTotal.toFixed(2)}</div>
+                                <button type="button" class="btn btn-link text-danger p-0" onclick="removeItem(${idx})"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const isExpress = document.getElementById('expressSwitch').checked;
+            let finalDays = cartItems.length === 0 ? 0 : Math.max(4, totalWaitDays);
+            if (isExpress && cartItems.length > 0) finalDays = Math.max(2, finalDays - 3);
+
+            const expressFee = (isExpress && cartItems.length > 0) ? 15 : 0;
+            const grandTotal = subFabrics + subDesigns + subAccessories + expressFee;
+
+            document.getElementById('subFabrics').textContent = '$' + subFabrics.toFixed(2);
+            document.getElementById('subDesigns').textContent = '$' + subDesigns.toFixed(2);
+            document.getElementById('subAccessories').textContent = '$' + subAccessories.toFixed(2);
+
+            const expressRow = document.getElementById('expressFeeRow');
+            expressRow.style.setProperty('display', expressFee > 0 ? 'flex' : 'none', 'important');
+            document.getElementById('grandTotal').textContent = '$' + grandTotal.toFixed(2);
+
+            if (cartItems.length === 0) {
+                document.getElementById('waitingTimeDisplay').textContent = '0 Business Days';
+                document.getElementById('readyDateDisplay').textContent = 'Select items to calculate ready date.';
+            } else {
+                document.getElementById('waitingTimeDisplay').textContent = `${finalDays} – ${finalDays + 2} Business Days`;
+                const readyDate = new Date();
+                readyDate.setDate(readyDate.getDate() + finalDays + 2);
+                document.getElementById('readyDateDisplay').textContent = 'Estimated Delivery: ' + readyDate.toDateString();
+            }
+        }
+
+        function submitCustomOrder(event) {
+            event.preventDefault();
+            if (cartItems.length === 0) return;
+
+            document.getElementById('confCustomerName').textContent = document.getElementById('custName').value;
+            document.getElementById('confOrderId').textContent = '#UCHIC-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('confWaitTime').textContent = document.getElementById('waitingTimeDisplay').textContent;
+
+            clearCart();
+            new bootstrap.Modal(document.getElementById('orderSuccessModal')).show();
+        }
+    </script>
+</body>
+</html>
